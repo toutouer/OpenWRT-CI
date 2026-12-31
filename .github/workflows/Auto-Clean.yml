@@ -4,10 +4,7 @@
 name: Auto-Clean
 
 on:
-  #自动清理：每天早上5点
-  schedule:
-    - cron: 13 13 * * *
-  #手动清理
+  #仅保留手动清理，避免每天定时误删已编译好的固件并自动触发编译
   workflow_dispatch:
 
 permissions: write-all
@@ -21,7 +18,7 @@ jobs:
         with:
           gh_token: ${{secrets.GITHUB_TOKEN}}
           delete_releases: true
-          releases_keep_latest: 0
+          releases_keep_latest: 3
           delete_tags: true
           delete_workflows: true
-          workflows_keep_day: 0
+          workflows_keep_day: 7
